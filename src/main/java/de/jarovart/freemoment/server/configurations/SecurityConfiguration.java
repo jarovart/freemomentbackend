@@ -63,7 +63,7 @@ public class SecurityConfiguration {
                            .requestMatchers(HttpMethod.GET,
                                             "/api/images/**",
                                             "/api/info/status",
-                                            "/api/locations/**",
+                                            //"/api/locations/**",
                                             "/api/locations/findByFilter",
                                             "/api/locations/findById**",
                                             "/api/locations/search**",
@@ -87,13 +87,11 @@ public class SecurityConfiguration {
                                             "/api/users/*/locations/created", //list
                                             "/api/users/*/locations/joined",
                                             "/api/users/*/locations/liked",
-                                            "/api/locations/*/like", //action?
-                                            "/api/locations/*/join",//
                                             "/api/users/*/locations/joinedList"
                            ).authenticated()
                            .requestMatchers(HttpMethod.DELETE,
-                                            "/api/locations/*/like",
-                                            "/api/locations/*/join")
+                                            "/api/locations/*/unlike",
+                                            "/api/locations/*/unjoin")
                            .authenticated()
                            .requestMatchers(HttpMethod.POST,
                                             "/api/images/upload",

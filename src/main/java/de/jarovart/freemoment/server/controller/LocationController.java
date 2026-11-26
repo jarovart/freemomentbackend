@@ -61,7 +61,7 @@ public class LocationController {
         return ResponseEntity.ok(loc);
     }
 
-    @GetMapping("/{locationId}/like")
+    @GetMapping("/{locationId}/liked")
     public ResponseEntity<Boolean> hasLike(@PathVariable Long locationId,
                                            @AuthenticationPrincipal JarovartUserDetails user) {
         log.info("GET /api/locations/{}/like request by {}", locationId, user.getUsername());
@@ -69,7 +69,7 @@ public class LocationController {
         return ResponseEntity.ok(returnedValue);
     }
 
-    @GetMapping("/{locationId}/join")
+    @GetMapping("/{locationId}/joined")
     public ResponseEntity<Boolean> hasJoin(@PathVariable Long locationId,
                                            @AuthenticationPrincipal JarovartUserDetails user) {
         log.info("GET /api/locations/{}/join request by {}", locationId, user.getUsername());
@@ -171,7 +171,7 @@ public class LocationController {
         return ResponseEntity.ok(loc);
     }
 
-    @DeleteMapping("/{locationId}/like")
+    @DeleteMapping("/{locationId}/unlike")
     public ResponseEntity<Void> unlike(@PathVariable Long locationId,
                                        @AuthenticationPrincipal JarovartUserDetails user) {
         log.info("DELETE /api/locations/{}/like request by {}", locationId, user.getUsername());
@@ -179,7 +179,7 @@ public class LocationController {
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/{locationId}/join")
+    @DeleteMapping("/{locationId}/unjoin")
     public ResponseEntity<Void> leaveLocation(@PathVariable Long locationId,
                                               @AuthenticationPrincipal JarovartUserDetails user) {
         log.info("DELETE /api/locations/{}/join request by {}", locationId, user.getUsername());
