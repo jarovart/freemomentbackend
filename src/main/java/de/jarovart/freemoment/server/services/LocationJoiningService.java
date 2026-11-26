@@ -42,6 +42,10 @@ public class LocationJoiningService {
         return locationJoinRepository.findLocationsByUserIdOrderByJoinedAtDesc(userId, pageable);
     }
 
+    public Slice<Location> getJoinedLocationsByUserIdPaged(Long userId, Pageable pageable) {
+        return locationJoinRepository.findLocationsByUserIdOrderByJoinedAtDesc(userId, pageable);
+    }
+
     public Slice<AppUser> getJoinedUsersByLocationIddPaged(Long locationId, int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "joinedAt"));
 
@@ -67,5 +71,9 @@ public class LocationJoiningService {
         return locationJoinRepository.findByLocation_IdAndUser_Id(locationId, userId).orElseThrow(
                 () -> new ServiceResponseException(HttpStatus.NOT_FOUND, "LOCATION_LIKE_NOT_FOUND",
                                                    ErrorCode.LOCATION_JOIN_NOT_FOUND));
+    }
+
+    public Slice<Location> findJoinedByUserId(Long userId, LocalDateTime cutoff, Pageable pageable) {
+        return locationJoinRepository.findJoinedByUserId(userId, cutoff, pageable);
     }
 }

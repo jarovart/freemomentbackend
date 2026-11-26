@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 public interface LocationJoinRepository extends JpaRepository<LocationJoin, Long> {
@@ -44,6 +45,19 @@ public interface LocationJoinRepository extends JpaRepository<LocationJoin, Long
             """)
     Slice<AppUser> findUsersByLocationIdOrderByJoinedAtDesc(
             @Param("locationId") Long locationId,
+            Pageable pageable
+    );
+
+    @Query("""
+            select l from Location l
+            join l.joins j
+            where j.user.id = :userId
+              and (:cutoff is null or l.endDateTime >= :cutoff)
+            order by l.startDateTime asc
+            """)
+    Slice<Location> findJoinedByUserId(
+            @Param("userId") Long userId,
+            @Param("cutoff") LocalDateTime cutoff,
             Pageable pageable
     );
 }

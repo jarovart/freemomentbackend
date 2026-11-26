@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -117,6 +118,21 @@ public class UserController {
                  size);
         return ResponseEntity.ok(userService.getJoinedLocationsByUsernamePaged(username, page, size)
         );
+    }
+
+    @GetMapping("/{username}/locations/joinedList")
+    @PreAuthorize("hasRole('USER')")
+    public ResponseEntity<Slice<LocationResponse>> getJoinedLocationsWithSort(
+            @PathVariable String username,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "false") boolean upcoming,
+            @AuthenticationPrincipal JarovartUserDetails user
+    ) {
+        log.info("GET /api/users/{}/locations/joinedList (upcoming={}) page={} size={}",
+                 username, upcoming, page, size);
+
+        return ResponseEntity.ok(userService.findJoinedLocations(username, upcoming, PageRequest.of(page, size)));
     }
 
     @GetMapping("byUserId/{userId}/locations/created")

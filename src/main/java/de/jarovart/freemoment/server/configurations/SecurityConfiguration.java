@@ -88,7 +88,8 @@ public class SecurityConfiguration {
                                             "/api/users/*/locations/joined",
                                             "/api/users/*/locations/liked",
                                             "/api/locations/*/like", //action?
-                                            "/api/locations/*/join"//
+                                            "/api/locations/*/join",//
+                                            "/api/users/*/locations/joinedList"
                            ).authenticated()
                            .requestMatchers(HttpMethod.DELETE,
                                             "/api/locations/*/like",

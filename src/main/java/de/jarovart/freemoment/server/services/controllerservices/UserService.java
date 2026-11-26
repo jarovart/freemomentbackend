@@ -6,6 +6,7 @@ import de.jarovart.freemoment.server.model.dtos.response.MyUserFullResponse;
 import de.jarovart.freemoment.server.model.dtos.response.UserFullResponse;
 import de.jarovart.freemoment.server.model.dtos.response.UserResponse;
 import de.jarovart.freemoment.server.model.entities.AppUser;
+import de.jarovart.freemoment.server.model.entities.Location;
 import de.jarovart.freemoment.server.model.enums.ErrorCode;
 import de.jarovart.freemoment.server.model.exception.ServiceResponseException;
 import de.jarovart.freemoment.server.repository.UserRepository;
@@ -24,6 +25,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 
@@ -86,6 +88,11 @@ public class UserService {
                                      .map(loc -> locationMappingService.mapToLocationResponse(loc, userId));
     }
 
+    public Slice<LocationResponse> getJoinedLocationsByUserIdPaged(Long userId, Pageable pageable) {
+        return locationJoiningService.getJoinedLocationsByUserIdPaged(userId, pageable)
+                                     .map(loc -> locationMappingService.mapToLocationResponse(loc, userId));
+    }
+
     public Slice<LocationResponse> getLikedLocationsByUsernamePaged(String username, int page, int size) {
         Long userId = getUser(username).getId();
         return getLikedLocationsByUserIdPaged(userId, page, size);
@@ -94,6 +101,15 @@ public class UserService {
     public Slice<LocationResponse> getJoinedLocationsByUsernamePaged(String username, int page, int size) {
         Long userId = getUser(username).getId();
         return getJoinedLocationsByUserIdPaged(userId, page, size);
+    }
+
+    public Slice<LocationResponse> findJoinedLocations(String username, boolean upcoming, Pageable pageable) {
+        Long userId = getUser(username).getId();
+
+        LocalDateTime cutoff = upcoming ? LocalDateTime.now() : null;
+        Slice<Location> slice = locationJoiningService.findJoinedByUserId(userId, cutoff, pageable);
+
+        return slice.map(loc -> locationMappingService.mapToLocationResponse(loc, userId));
     }
 
     /*************************************************************************************************
