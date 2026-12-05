@@ -28,6 +28,7 @@ public class PlaceService {
     @Autowired
     private UserRepository userRepository;
 
+    @Transactional
     public List<PlaceResponse> getPlacesByQuery(String placeNameQuery, Long userId) {
         String filteredQuery = placeNameQuery == null ? "" : placeNameQuery.trim();
 
