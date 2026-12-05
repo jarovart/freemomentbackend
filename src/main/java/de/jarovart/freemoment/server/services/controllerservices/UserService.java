@@ -106,7 +106,7 @@ public class UserService {
     public Slice<LocationResponse> findJoinedLocations(String username, boolean upcoming, Pageable pageable) {
         Long userId = getUser(username).getId();
 
-        LocalDateTime cutoff = upcoming ? LocalDateTime.now() : null;
+        LocalDateTime cutoff = upcoming ? LocalDateTime.now() : LocalDateTime.of(1970, 1, 1, 0, 0);
         Slice<Location> slice = locationJoiningService.findJoinedByUserId(userId, cutoff, pageable);
 
         return slice.map(loc -> locationMappingService.mapToLocationResponse(loc, userId));

@@ -52,7 +52,7 @@ public interface LocationJoinRepository extends JpaRepository<LocationJoin, Long
             select l from Location l
             join l.joins j
             where j.user.id = :userId
-              and (:cutoff is null or l.endDateTime >= :cutoff)
+              and l.endDateTime >= :cutoff
             order by l.startDateTime asc
             """)
     Slice<Location> findJoinedByUserId(
