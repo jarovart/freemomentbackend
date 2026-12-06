@@ -11,14 +11,13 @@ public class MyUserFullResponse extends UserFullResponse {
 
     private String email;
     private LocalDateTime createdAt;
-    private long createdLocationCount;
 
     public MyUserFullResponse(Long id, String username, String firstName, String lastName, ImageResponse profileImage,
                               String aboutMe, long likedLocationCount, long joinedLocationCount,
                               String email, LocalDateTime createdAt, long createdLocationCount) {
-        super(id, username, firstName, lastName, profileImage, aboutMe, likedLocationCount, joinedLocationCount);
+        super(id, username, firstName, lastName, profileImage, aboutMe, likedLocationCount, joinedLocationCount,
+              createdLocationCount);
         this.email = email;
         this.createdAt = createdAt;
-        this.createdLocationCount = createdLocationCount;
     }
 }

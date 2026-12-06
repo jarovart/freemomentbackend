@@ -132,7 +132,8 @@ public class UserService {
 
         long countLikedLocations = userRepository.countLikedLocations(appUser.getId());
         long countJoinedLocations = userRepository.countJoinedLocations(appUser.getId());
-        return UserMapper.toUserFullResponse(appUser, countLikedLocations, countJoinedLocations);
+        long countCreatedLocations = userRepository.countCreatedLocations(appUser.getId());
+        return UserMapper.toUserFullResponse(appUser, countLikedLocations, countJoinedLocations, countCreatedLocations);
     }
 
     public UserFullResponse findByUsername(String username) {
@@ -143,7 +144,8 @@ public class UserService {
 
         long countLikedLocations = userRepository.countLikedLocations(appUser.getId());
         long countJoinedLocations = userRepository.countJoinedLocations(appUser.getId());
-        return UserMapper.toUserFullResponse(appUser, countLikedLocations, countJoinedLocations);
+        long countCreatedLocations = userRepository.countCreatedLocations(appUser.getId());
+        return UserMapper.toUserFullResponse(appUser, countLikedLocations, countJoinedLocations, countCreatedLocations);
     }
 
     public MyUserFullResponse getMyProfile(Long userId) {

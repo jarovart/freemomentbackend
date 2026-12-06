@@ -22,7 +22,7 @@ public class UserMapper {
     }
 
     public static UserFullResponse toUserFullResponse(AppUser user, long countLikedLocations,
-                                                      long countJoinedLocations) {
+                                                      long countJoinedLocations, long createdLocations) {
         return new UserFullResponse(
                 user.getId(),
                 user.getUsername(),
@@ -31,7 +31,8 @@ public class UserMapper {
                 ImageMapper.toImageResponse(user.getProfileImage()),
                 user.getAboutMe(),
                 countLikedLocations,
-                countJoinedLocations);
+                countJoinedLocations,
+                createdLocations);
     }
 
     public static MyUserFullResponse toMyUserFullResponse(AppUser user, long countLikedLocations,
