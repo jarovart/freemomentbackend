@@ -6,15 +6,14 @@ import de.jarovart.freemoment.server.model.dtos.response.SettingsResponse;
 import de.jarovart.freemoment.server.model.entities.AppUser;
 import de.jarovart.freemoment.server.model.entities.UserSetting;
 import de.jarovart.freemoment.server.model.enums.AppDesignEnum;
-import de.jarovart.freemoment.server.model.enums.ErrorCode;
 import de.jarovart.freemoment.server.model.enums.LanguageEnum;
-import de.jarovart.freemoment.server.model.exception.ServiceResponseException;
 import de.jarovart.freemoment.server.repository.UserSettingsRepository;
 import de.jarovart.freemoment.server.util.UserSettingsMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 
 @Service
 @Transactional(readOnly = true)
@@ -25,13 +24,18 @@ public class SettingsService {
     @Autowired
     private UserService userService;
 
+    private SettingsResponse defaultSettings(Long userId) {
+        return new SettingsResponse(userId,
+                                    LanguageEnum.SYS.name(),
+                                    AppDesignEnum.SYSTEM.name(),
+                                    LocalDateTime.of(1970, 1, 1, 0, 0)
+        );
+    }
+
     public SettingsResponse getMySettings(Long userId) {
-        UserSetting userSetting = userSettingsRepository.findByUserId(userId)
-                                                        .orElseThrow(() -> new ServiceResponseException(
-                                                                HttpStatus.NOT_FOUND,
-                                                                "SETTINGS_NOT_FOUND",
-                                                                ErrorCode.SETTINGS_NOT_FOUND));
-        return UserSettingsMapper.toSettingsResponse(userSetting);
+        return userSettingsRepository.findByUserId(userId)
+                                     .map(UserSettingsMapper::toSettingsResponse)
+                                     .orElseGet(() -> defaultSettings(userId));
     }
 
     @Transactional
