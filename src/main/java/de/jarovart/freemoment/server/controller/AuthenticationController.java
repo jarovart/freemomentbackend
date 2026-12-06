@@ -12,13 +12,11 @@ import de.jarovart.freemoment.server.model.dtos.requests.SendEmailRequest;
 import de.jarovart.freemoment.server.model.dtos.requests.VerifyTokenRequest;
 import de.jarovart.freemoment.server.model.dtos.response.LoginResponse;
 import de.jarovart.freemoment.server.model.dtos.response.RefreshResponse;
-import de.jarovart.freemoment.server.model.security.JarovartUserDetails;
 import de.jarovart.freemoment.server.services.controllerservices.AuthenticationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,16 +44,16 @@ public class AuthenticationController {
     }
 
     @PostMapping("/refreshToken")
-    public RefreshResponse refresh(@RequestBody RefreshRequest request,
-                                   @AuthenticationPrincipal JarovartUserDetails user) {
-        log.info("GET /api/auth/refresh request by {}", user.getUsername());
+    public RefreshResponse refresh(@RequestBody RefreshRequest request) {
+        log.info("GET /api/auth/refresh request");
         return authenticationService.refreshToken(request);
     }
 
     @PostMapping("/logout")
-    public void logout(@AuthenticationPrincipal JarovartUserDetails user) {
-        log.info("GET /api/auth/logout request by {}", user.getUsername());
-        authenticationService.revokeAllTokensForUser(user.getUsername());
+    public ResponseEntity<Void> logout(@RequestBody RefreshRequest request) {
+        log.info("GET /api/auth/logout request");
+        authenticationService.revokeToken(request.refreshToken());
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/register")

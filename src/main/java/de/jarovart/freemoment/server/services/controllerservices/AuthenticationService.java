@@ -68,6 +68,7 @@ public class AuthenticationService implements UserDetailsService {
     @Autowired
     private UserSettingsRepository userSettingsRepository;
 
+    @Transactional
     public LoginResponse getLoginToken(LoginRequest loginRequest) {
         Optional<AppUser> optionalAppUser = userRepository.findByUsername(loginRequest.username());
         if (optionalAppUser.isEmpty() || !passwordEncoder.matches(loginRequest.password(),
@@ -93,15 +94,22 @@ public class AuthenticationService implements UserDetailsService {
                                  refreshToken);
     }
 
+    @Transactional
     public RefreshResponse refreshToken(RefreshRequest request) {
         return authRefreshService.refresh(request);
     }
 
+    @Transactional
     public void revokeAllTokensForUser(String username) {
         AppUser appUser = userRepository.findByUsername(username).orElseThrow(
                 () -> new ServiceResponseException(HttpStatus.NOT_FOUND, "USER_NOT_FOUND", ErrorCode.USER_NOT_FOUND));
 
         refreshTokenService.revokeAllForUser(appUser);
+    }
+
+    @Transactional
+    public void revokeToken(String refreshToken) {
+        refreshTokenService.revokeToken(refreshToken);
     }
 
     @Transactional
@@ -226,6 +234,7 @@ public class AuthenticationService implements UserDetailsService {
         Optional<AppUser> optionalUser = userRepository.findByEmail(email);
         if (optionalUser.isEmpty()) {
             Util_General.verifyLastMailSentAtSeconds(LocalDateTime.now());
+            return;
         }
         String username = optionalUser.get().getUsername();
 
